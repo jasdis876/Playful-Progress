@@ -1,0 +1,2461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAPS Playful Progress | OT Support for Autism Parents</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3A7CA5; /* WAPS blue */
+            --primary-light: #81C3D7;
+            --secondary: #F4A261; /* Warm orange */
+            --accent: #E76F51; /* Coral accent */
+            --light: #F8F9FA;
+            --light-gray: #E9ECEF;
+            --medium-gray: #ADB5BD;
+            --dark: #495057;
+            --dark-blue: #16425B; /* Dark blue */
+            --success: #2A9D8F;
+            --warning: #E9C46A;
+            --danger: #E76F51;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f7f3;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 0;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .logo-tagline {
+            font-size: 0.9rem;
+            color: var(--dark-blue);
+            font-weight: 600;
+            margin-left: 5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .nav-icon {
+            font-size: 1.2rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Main Sections */
+        .section {
+            padding: 60px 0;
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--dark-blue);
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--medium-gray);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Home Section */
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary-light) 0%, #C1DFF0 100%);
+            border-radius: var(--radius);
+            margin-bottom: 50px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .waps-badge {
+            display: inline-block;
+            background-color: var(--dark-blue);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(242, 162, 97, 0.3);
+            position: relative;
+        }
+
+        .cta-button:hover {
+            background-color: #e68948;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(242, 162, 97, 0.4);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 30px 25px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--primary-light);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--dark-blue);
+        }
+
+        /* Assessment Section */
+        .assessment-container {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            max-width: 900px;
+            margin: 0 auto;
+            border-top: 4px solid var(--primary);
+        }
+
+        .assessment-progress {
+            height: 10px;
+            background-color: var(--light-gray);
+            border-radius: 5px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--success);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .question-container {
+            display: none;
+        }
+
+        .question-container.active {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--dark-blue);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option-btn {
+            padding: 18px 15px;
+            background-color: var(--light-gray);
+            border: 2px solid transparent;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .option-btn:hover {
+            background-color: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .option-btn.selected {
+            background-color: var(--primary-light);
+            border-color: var(--primary);
+            color: var(--dark-blue);
+            font-weight: 600;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .nav-btn.prev {
+            background-color: var(--light-gray);
+            color: var(--dark);
+        }
+
+        .nav-btn.next {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .assessment-result {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .result-title {
+            color: var(--success);
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .play-plan {
+            background-color: var(--light);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin: 30px 0;
+            text-align: left;
+            border-left: 4px solid var(--primary);
+        }
+
+        /* Games Section */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .game-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--primary);
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .game-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .game-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .game-content {
+            padding: 25px;
+        }
+
+        .game-content p {
+            margin-bottom: 20px;
+            min-height: 80px;
+        }
+
+        .game-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .game-btn:hover {
+            background-color: #e68948;
+        }
+
+        /* Game Containers */
+        .game-container {
+            display: none;
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+            border-top: 4px solid var(--primary);
+        }
+
+        .game-container.active {
+            display: block;
+        }
+
+        .game-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .back-to-games {
+            background-color: var(--light-gray);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Button Mountain Game */
+        .button-game-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            background-color: #f0f7fa;
+            border-radius: var(--radius);
+            padding: 30px;
+            position: relative;
+        }
+
+        .button-shirt {
+            width: 300px;
+            height: 300px;
+            background-color: #8BB8D6;
+            border-radius: 20px;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .button-hole {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .button {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            user-select: none;
+            z-index: 10;
+        }
+
+        .button.dragging {
+            opacity: 0.7;
+        }
+
+        .game-instructions {
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-top: 20px;
+            border-left: 4px solid var(--primary-light);
+        }
+
+        /* Shake animation for incorrect drops */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+        /* Sensory Safari Game */
+        .sensory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .sensory-item {
+            background-color: var(--light);
+            border-radius: var(--radius);
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 3px solid transparent;
+        }
+
+        .sensory-item:hover {
+            transform: scale(1.05);
+        }
+
+        .sensory-item.active {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .sensory-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .sensory-controls {
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-top: 30px;
+            border-left: 4px solid var(--primary-light);
+        }
+
+        .slider-container {
+            margin-bottom: 15px;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .slider {
+            width: 100%;
+            height: 10px;
+            border-radius: 5px;
+            background-color: var(--medium-gray);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Progress Tracker */
+        .tracker-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .progress-chart {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--primary);
+        }
+
+        .chart-placeholder {
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--light-gray);
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+        }
+
+        .stars-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .star {
+            font-size: 2.5rem;
+            color: var(--medium-gray);
+        }
+
+        .star.filled {
+            color: var(--warning);
+        }
+
+        .certificate-generator {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-top: 4px solid var(--primary);
+        }
+
+        .certificate-preview {
+            height: 250px;
+            background-color: #FFF9E6;
+            border: 2px dashed var(--warning);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            padding: 20px;
+        }
+
+        /* Toolbox Section */
+        .toolbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .toolbox-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--primary);
+        }
+
+        .toolbox-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .timer-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .timer-display {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .timer-btn {
+            padding: 10px 25px;
+            margin: 0 10px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .timer-btn.start {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .timer-btn.reset {
+            background-color: var(--light-gray);
+            color: var(--dark);
+        }
+
+        .grounding-exercise {
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-top: 15px;
+            border-left: 4px solid var(--primary-light);
+        }
+
+        /* Popups */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .popup-overlay.active {
+            display: flex;
+        }
+
+        .popup {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .popup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .popup-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .close-popup {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--medium-gray);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-blue);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+            border-top: 4px solid var(--primary);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--primary-light);
+        }
+
+        .footer-section p, .footer-section a {
+            color: var(--light-gray);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .waps-footer {
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+        }
+
+        .waps-footer h3 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .disclaimer {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+        }
+
+        /* Autism-friendly design elements */
+        .autism-friendly-note {
+            background-color: #E8F4FC;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            border-radius: var(--radius);
+            margin: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        .autism-friendly-note i {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .section {
+                padding: 40px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .assessment-container, .game-container {
+                padding: 25px 20px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-btn {
+                width: 100%;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .features-grid, .games-grid, .toolbox-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .button-shirt {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-puzzle-piece logo-icon"></i>
+                <div>
+                    <h1>WAPS Playful Progress</h1>
+                    <div class="logo-tagline">Western Autism Parent Support</div>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home" class="nav-link active" data-section="home"><i class="fas fa-home nav-icon"></i> Home</a></li>
+                    <li><a href="#assessment" class="nav-link" data-section="assessment"><i class="fas fa-clipboard-check nav-icon"></i> Assessment</a></li>
+                    <li><a href="#games" class="nav-link" data-section="games"><i class="fas fa-gamepad nav-icon"></i> Skill Games</a></li>
+                    <li><a href="#progress" class="nav-link" data-section="progress"><i class="fas fa-chart-line nav-icon"></i> Progress</a></li>
+                    <li><a href="#toolbox" class="nav-link" data-section="toolbox"><i class="fas fa-toolbox nav-icon"></i> Toolbox</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="container">
+                <div class="hero">
+                    <div class="waps-badge">Western Autism Parent Support</div>
+                    <h2>Supporting Your Child's OT Journey at Home</h2>
+                    <p>An interactive tool for WAPS parents to help children develop fine motor skills, sensory processing, daily living skills, and emotional regulation through play-based activities.</p>
+                    <button class="cta-button" id="startAssessmentBtn">Start Personalized Assessment</button>
+                </div>
+                
+                <div class="autism-friendly-note">
+                    <i class="fas fa-heart"></i>
+                    <strong>Autism-Friendly Design:</strong> This tool is designed with input from WAPS occupational therapists and autism parents. All activities use predictable patterns, clear visuals, and adjustable intensity.
+                </div>
+                
+                <div class="section-title">
+                    <h2>How WAPS Playful Progress Works</h2>
+                    <p>Our approach is based on occupational therapy principles adapted for home use in a fun, engaging way.</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-search feature-icon"></i>
+                        <h3>Personalized Assessment</h3>
+                        <p>Identify your child's specific challenges to get a tailored "play plan" with recommended activities.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <i class="fas fa-puzzle-piece feature-icon"></i>
+                        <h3>Skill-Building Games</h3>
+                        <p>Engaging mini-games that make practice fun while developing fine motor, sensory, and regulation skills.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <i class="fas fa-calendar-check feature-icon"></i>
+                        <h3>Routine Integration</h3>
+                        <p>Easily incorporate OT activities into your child's daily schedule with visual planning tools.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <i class="fas fa-star feature-icon"></i>
+                        <h3>Progress Tracking</h3>
+                        <p>Celebrate small wins and track development over time with visual rewards and certificates.</p>
+                    </div>
+                </div>
+                
+                <div class="disclaimer" style="margin-top: 50px; padding: 20px; background-color: white; border-radius: var(--radius); border-left: 4px solid var(--accent);">
+                    <p><strong>Important Note from WAPS:</strong> This is a parent-created support tool designed to complement professional occupational therapy, not replace it. Always consult with a qualified OT for personalized therapeutic plans. Developed with input from WAPS occupational therapists.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Assessment Section -->
+        <section id="assessment" class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Personalized Assessment</h2>
+                    <p>Answer a few questions about your child's challenges to receive a customized activity plan.</p>
+                </div>
+                
+                <div class="assessment-container">
+                    <div class="autism-friendly-note">
+                        <i class="fas fa-lightbulb"></i>
+                        <strong>Assessment Note:</strong> There are no right or wrong answers. This assessment helps create activities matched to your child's unique profile.
+                    </div>
+                    
+                    <div class="assessment-progress">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    
+                    <!-- Question 1 -->
+                    <div class="question-container active" id="question1">
+                        <h3 class="question-text">Which areas are most challenging for your child? (Select all that apply)</h3>
+                        <div class="options-grid">
+                            <button class="option-btn" data-value="fine-motor">Fine Motor Skills<br><small>Handwriting, buttoning, using utensils</small></button>
+                            <button class="option-btn" data-value="sensory">Sensory Processing<br><small>Texture sensitivity, sound reactions, seeking movement</small></button>
+                            <button class="option-btn" data-value="daily-living">Daily Living Skills<br><small>Getting dressed, hygiene, feeding</small></button>
+                            <button class="option-btn" data-value="emotional">Emotional Regulation<br><small>Meltdowns, frustration, transitions</small></button>
+                        </div>
+                        <div class="nav-buttons">
+                            <button class="nav-btn prev" disabled>Previous</button>
+                            <button class="nav-btn next" id="next1">Next</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 2 -->
+                    <div class="question-container" id="question2">
+                        <h3 class="question-text">How does your child typically respond to new textures or sensory experiences?</h3>
+                        <div class="options-grid">
+                            <button class="option-btn" data-value="avoids">Avoids or becomes upset</button>
+                            <button class="option-btn" data-value="seeks">Seeks out intense sensory input</button>
+                            <button class="option-btn" data-value="mixed">Mixed reactions depending on the day</button>
+                            <button class="option-btn" data-value="neutral">Generally neutral or curious</button>
+                        </div>
+                        <div class="nav-buttons">
+                            <button class="nav-btn prev" id="prev2">Previous</button>
+                            <button class="nav-btn next" id="next2">Next</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 3 -->
+                    <div class="question-container" id="question3">
+                        <h3 class="question-text">What's most challenging during daily routines?</h3>
+                        <div class="options-grid">
+                            <button class="option-btn" data-value="transitions">Transitions between activities</button>
+                            <button class="option-btn" data-value="focus">Staying focused on tasks</button>
+                            <button class="option-btn" data-value="frustration">Frustration with difficult tasks</button>
+                            <button class="option-btn" data-value="independence">Completing tasks independently</button>
+                        </div>
+                        <div class="nav-buttons">
+                            <button class="nav-btn prev" id="prev3">Previous</button>
+                            <button class="nav-btn next" id="next3">Get My Play Plan</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Results -->
+                    <div class="assessment-result" id="assessmentResult">
+                        <h2 class="result-title">Your Personalized Play Plan</h2>
+                        <p>Based on your responses, here are recommended activities for your child:</p>
+                        
+                        <div class="play-plan">
+                            <h3><i class="fas fa-calendar-alt"></i> Weekly Activity Schedule</h3>
+                            <ul style="margin-top: 15px; padding-left: 20px;">
+                                <li><strong>Monday:</strong> Button Mountain game (10 min) + Sensory Safari texture exploration (5 min)</li>
+                                <li><strong>Tuesday:</strong> Focus Factory breathing exercises (5 min) + Kitchen Helper sequencing activity (10 min)</li>
+                                <li><strong>Wednesday:</strong> Sensory Safari with sound exploration (10 min) + Grounding techniques practice (5 min)</li>
+                                <li><strong>Thursday:</strong> Button Mountain zipper practice (10 min) + Visual schedule creation</li>
+                                <li><strong>Friday:</strong> Free choice! Pick your child's favorite activity from the week</li>
+                                <li><strong>Weekend:</strong> Family activity incorporating fine motor skills (e.g., cooking, crafts)</li>
+                            </ul>
+                            
+                            <div style="margin-top: 25px; padding: 15px; background-color: #E8F4FC; border-radius: var(--radius);">
+                                <h4><i class="fas fa-lightbulb"></i> WAPS Recommendations:</h4>
+                                <ul style="margin-top: 10px; padding-left: 20px;">
+                                    <li>Practice in short, consistent sessions (5-15 minutes daily)</li>
+                                    <li>Follow your child's lead and keep it playful</li>
+                                    <li>Use the visual timer in the Toolbox section for transitions</li>
+                                    <li>Celebrate effort, not just completion</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <button class="cta-button" id="startGamesBtn">Explore Skill Games</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Games Section -->
+        <section id="games" class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Skill-Building Games</h2>
+                    <p>Interactive activities designed to develop specific occupational therapy skills through play.</p>
+                </div>
+                
+                <div class="autism-friendly-note">
+                    <i class="fas fa-gamepad"></i>
+                    <strong>Game Instructions:</strong> All games are designed with clear beginnings and endings. Use the adjustable intensity controls to match your child's comfort level.
+                </div>
+                
+                <div class="games-grid">
+                    <div class="game-card">
+                        <div class="game-header">
+                            <i class="fas fa-mountain game-icon"></i>
+                            <h3>Button Mountain</h3>
+                        </div>
+                        <div class="game-content">
+                            <p>Practice fastening virtual buttons, zippers, and laces to build fine motor skills and hand-eye coordination.</p>
+                            <button class="game-btn" data-game="button-mountain">Play Game</button>
+                        </div>
+                    </div>
+                    
+                    <div class="game-card">
+                        <div class="game-header">
+                            <i class="fas fa-paw game-icon"></i>
+                            <h3>Sensory Safari</h3>
+                        </div>
+                        <div class="game-content">
+                            <p>Explore different textures, sounds, and lights with adjustable intensity to support sensory processing.</p>
+                            <button class="game-btn" data-game="sensory-safari">Start Safari</button>
+                        </div>
+                    </div>
+                    
+                    <div class="game-card">
+                        <div class="game-header">
+                            <i class="fas fa-industry game-icon"></i>
+                            <h3>Focus Factory</h3>
+                        </div>
+                        <div class="game-content">
+                            <p>Follow the breathing ball to practice co-regulation and emotional control through guided breathing exercises.</p>
+                            <button class="game-btn" data-game="focus-factory">Begin Practice</button>
+                        </div>
+                    </div>
+                    
+                    <div class="game-card">
+                        <div class="game-header">
+                            <i class="fas fa-utensils game-icon"></i>
+                            <h3>Kitchen Helper</h3>
+                        </div>
+                        <div class="game-content">
+                            <p>Step-by-step interactive guide to simple cooking tasks that build sequencing and daily living skills.</p>
+                            <button class="game-btn" data-game="kitchen-helper">Start Cooking</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Button Mountain Game -->
+                <div class="game-container" id="button-mountain-game">
+                    <div class="game-header-bar">
+                        <h3>Button Mountain</h3>
+                        <button class="back-to-games"><i class="fas fa-arrow-left"></i> Back to Games</button>
+                    </div>
+                    
+                    <div class="button-game-area">
+                        <div class="button-shirt" id="buttonShirt">
+                            <!-- Buttons will be added dynamically -->
+                        </div>
+                        <p>Drag the buttons to the matching holes on the shirt!</p>
+                        <div style="margin-top: 20px; display: flex; gap: 20px;">
+                            <div style="text-align: center;">
+                                <div style="width: 50px; height: 50px; border-radius: 50%; background-color: var(--secondary); margin: 0 auto 10px;"></div>
+                                <small>Buttons</small>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 40px; height: 40px; border-radius: 50%; background-color: var(--dark); margin: 0 auto 10px;"></div>
+                                <small>Button Holes</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="game-instructions">
+                        <h4><i class="fas fa-info-circle"></i> Why This Works</h4>
+                        <p>This game builds fine motor coordination, pincer grasp, and hand-eye coordination - all essential for dressing skills. The dragging motion mimics the pushing/pulling needed for real buttoning.</p>
+                        <button class="cta-button" style="margin-top: 15px; padding: 10px 20px;" id="finishButtonGame">Complete Activity</button>
+                    </div>
+                </div>
+                
+                <!-- Sensory Safari Game -->
+                <div class="game-container" id="sensory-safari-game">
+                    <div class="game-header-bar">
+                        <h3>Sensory Safari</h3>
+                        <button class="back-to-games"><i class="fas fa-arrow-left"></i> Back to Games</button>
+                    </div>
+                    
+                    <div class="autism-friendly-note" style="margin-bottom: 20px;">
+                        <i class="fas fa-hand-paper"></i>
+                        <strong>Sensory Note:</strong> Start with low intensity and gradually increase as your child becomes comfortable. Watch for signs of overwhelm.
+                    </div>
+                    
+                    <div class="sensory-grid">
+                        <div class="sensory-item" data-type="texture">
+                            <i class="fas fa-feather sensory-icon"></i>
+                            <h4>Soft Textures</h4>
+                            <p>Gentle, calming touch experiences</p>
+                        </div>
+                        
+                        <div class="sensory-item" data-type="sound">
+                            <i class="fas fa-music sensory-icon"></i>
+                            <h4>Calming Sounds</h4>
+                            <p>Nature sounds and gentle melodies</p>
+                        </div>
+                        
+                        <div class="sensory-item" data-type="visual">
+                            <i class="fas fa-lightbulb sensory-icon"></i>
+                            <h4>Visual Stimulation</h4>
+                            <p>Gentle light patterns and colors</p>
+                        </div>
+                        
+                        <div class="sensory-item" data-type="movement">
+                            <i class="fas fa-wind sensory-icon"></i>
+                            <h4>Movement</h4>
+                            <p>Virtual motion experiences</p>
+                        </div>
+                    </div>
+                    
+                    <div class="sensory-controls">
+                        <h4>Intensity Controls</h4>
+                        <div class="slider-container">
+                            <div class="slider-label">
+                                <span>Intensity Level</span>
+                                <span id="intensityValue">Medium</span>
+                            </div>
+                            <input type="range" min="1" max="3" value="2" class="slider" id="intensitySlider">
+                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-top: 5px;">
+                                <span>Low</span>
+                                <span>Medium</span>
+                                <span>High</span>
+                            </div>
+                        </div>
+                        
+                        <button class="game-btn" style="margin-top: 20px;" id="startSensory">Start Sensory Experience</button>
+                    </div>
+                    
+                    <div id="sensoryExperienceContainer" style="display: none; margin-top: 30px;">
+                        <!-- Sensory experience will be loaded here -->
+                    </div>
+                    
+                    <div class="game-instructions" style="margin-top: 30px;">
+                        <h4><i class="fas fa-info-circle"></i> Why This Works</h4>
+                        <p>Controlled exposure to sensory experiences helps children regulate their sensory systems. Adjusting intensity allows you to find the "just right" challenge for your child's current needs.</p>
+                    </div>
+                </div>
+                
+                <!-- Focus Factory Game -->
+                <div class="game-container" id="focus-factory-game">
+                    <div class="game-header-bar">
+                        <h3>Focus Factory</h3>
+                        <button class="back-to-games"><i class="fas fa-arrow-left"></i> Back to Games</button>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 30px;">
+                        <div id="breathing-ball" style="width: 200px; height: 200px; background-color: var(--primary); border-radius: 50%; margin: 30px auto; transition: all 4s ease; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">
+                            Breathe with me
+                        </div>
+                        
+                        <div style="margin-top: 30px;">
+                            <p id="breathing-instruction">Breathe IN as the ball expands</p>
+                            <button class="cta-button" id="startBreathing" style="margin-top: 20px;">Start Breathing Exercise</button>
+                        </div>
+                        
+                        <div style="margin-top: 40px; display: flex; justify-content: center; gap: 20px;">
+                            <div style="text-align: center;">
+                                <div style="width: 40px; height: 40px; background-color: #E8F4FC; border-radius: 50%; margin: 0 auto 10px;"></div>
+                                <small>Calm</small>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 40px; height: 40px; background-color: #A7C6D8; border-radius: 50%; margin: 0 auto 10px;"></div>
+                                <small>Focused</small>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 40px; height: 40px; background-color: var(--primary); border-radius: 50%; margin: 0 auto 10px;"></div>
+                                <small>Regulated</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="game-instructions">
+                        <h4><i class="fas fa-info-circle"></i> Why This Works</h4>
+                        <p>Deep breathing activates the parasympathetic nervous system, helping children move from a stressed state to a calm, regulated state. Visual cues make abstract regulation strategies concrete and accessible.</p>
+                    </div>
+                </div>
+                
+                <!-- Kitchen Helper Game -->
+                <div class="game-container" id="kitchen-helper-game">
+                    <div class="game-header-bar">
+                        <h3>Kitchen Helper</h3>
+                        <button class="back-to-games"><i class="fas fa-arrow-left"></i> Back to Games</button>
+                    </div>
+                    
+                    <div style="background-color: var(--light); border-radius: var(--radius); padding: 25px;">
+                        <h4>Make a Peanut Butter Sandwich</h4>
+                        <p>Follow the steps in order to practice sequencing and task completion:</p>
+                        
+                        <div id="kitchen-steps" style="margin-top: 25px;">
+                            <!-- Steps will be added dynamically -->
+                        </div>
+                        
+                        <div style="margin-top: 30px; display: flex; justify-content: space-between;">
+                            <button class="nav-btn prev" id="prevStep">Previous Step</button>
+                            <button class="nav-btn next" id="nextStep">Next Step</button>
+                        </div>
+                    </div>
+                    
+                    <div class="game-instructions" style="margin-top: 30px;">
+                        <h4><i class="fas fa-info-circle"></i> Why This Works</h4>
+                        <p>Breaking down multi-step tasks into smaller, manageable steps builds executive function skills. Sequencing practice helps with planning, organization, and task completion in daily life.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Tracker -->
+        <section id="progress" class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Progress & Celebration</h2>
+                    <p>Track your child's development and celebrate their efforts and achievements.</p>
+                </div>
+                
+                <div class="autism-friendly-note">
+                    <i class="fas fa-star"></i>
+                    <strong>Progress Note:</strong> Celebrate small steps! Progress may be slow but consistency is key. Focus on effort rather than perfection.
+                </div>
+                
+                <div class="tracker-container">
+                    <div class="progress-chart">
+                        <h3>Weekly Activity Completion</h3>
+                        <div class="chart-placeholder">
+                            <p>Activity completion chart will appear here</p>
+                        </div>
+                        <p>This week: <strong id="completedActivities">0</strong> out of <strong>5</strong> activities completed</p>
+                        
+                        <div class="stars-container">
+                            <i class="fas fa-star star" id="star1"></i>
+                            <i class="fas fa-star star" id="star2"></i>
+                            <i class="fas fa-star star" id="star3"></i>
+                            <i class="fas fa-star star" id="star4"></i>
+                            <i class="fas fa-star star" id="star5"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="certificate-generator">
+                        <h3>WAPS Celebration Certificate</h3>
+                        <p>Create a personalized certificate to celebrate your child's effort and progress.</p>
+                        
+                        <div class="certificate-preview" id="certificatePreview">
+                            <div style="text-align: center;">
+                                <h3 style="color: var(--dark-blue); margin-bottom: 15px;">Certificate of Achievement</h3>
+                                <p style="margin-bottom: 10px;">Awarded to:</p>
+                                <h2 id="childName" style="color: var(--primary); margin-bottom: 20px;">[Child's Name]</h2>
+                                <p>For demonstrating perseverance and progress in developing</p>
+                                <p style="font-weight: bold; margin: 10px 0;">Fine Motor & Regulation Skills</p>
+                                <p style="font-size: 0.9rem; margin-top: 15px;">Presented by WAPS Playful Progress</p>
+                                <p>Date: <span id="certificateDate">Today</span></p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 20px;">
+                            <input type="text" id="certificateInput" placeholder="Enter child's name" style="width: 100%; padding: 12px; border-radius: var(--radius); border: 1px solid var(--medium-gray); margin-bottom: 15px;">
+                            <button class="cta-button" id="generateCertificate">Generate Certificate</button>
+                            <button class="game-btn" style="margin-top: 10px;" id="downloadCertificate">Download Certificate</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="background-color: white; border-radius: var(--radius); padding: 30px; margin-top: 40px; box-shadow: var(--shadow); border-left: 4px solid var(--primary-light);">
+                    <h3>Progress Notes</h3>
+                    <p style="margin-bottom: 15px;">Keep track of observations and successes:</p>
+                    <textarea id="progressNotes" placeholder="Note what went well, challenges, and any progress you observed..." style="width: 100%; height: 120px; padding: 15px; border-radius: var(--radius); border: 1px solid var(--medium-gray); font-family: inherit;"></textarea>
+                    <button class="cta-button" style="margin-top: 15px;" id="saveNotes">Save Notes</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Toolbox Section -->
+        <section id="toolbox" class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Crisis Toolbox</h2>
+                    <p>Immediate, simple strategies for challenging moments like meltdowns, sensory overload, or frustration.</p>
+                </div>
+                
+                <div class="autism-friendly-note">
+                    <i class="fas fa-life-ring"></i>
+                    <strong>Toolbox Note:</strong> These strategies are most effective when practiced during calm moments. Preview them with your child when they're regulated.
+                </div>
+                
+                <div class="toolbox-grid">
+                    <div class="toolbox-card">
+                        <h3><i class="fas fa-hourglass-half"></i> Visual Timer</h3>
+                        <p>Help with transitions and task completion using a visual countdown.</p>
+                        
+                        <div class="timer-container">
+                            <div class="timer-display" id="timerDisplay">05:00</div>
+                            <div>
+                                <button class="timer-btn start" id="startTimer">Start</button>
+                                <button class="timer-btn reset" id="resetTimer">Reset</button>
+                            </div>
+                            
+                            <div style="margin-top: 20px;">
+                                <p>Quick Set:</p>
+                                <div style="display: flex; gap: 10px; margin-top: 10px;">
+                                    <button class="option-btn quick-timer" data-time="60">1 min</button>
+                                    <button class="option-btn quick-timer" data-time="300">5 min</button>
+                                    <button class="option-btn quick-timer" data-time="600">10 min</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="toolbox-card">
+                        <h3><i class="fas fa-cards"></i> Choice Cards</h3>
+                        <p>Provide limited choices to help children feel empowered during difficult moments.</p>
+                        
+                        <div style="margin-top: 20px;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <div class="option-btn choice-card" style="text-align: center; padding: 15px;" data-choice="break">Take a Break</div>
+                                <div class="option-btn choice-card" style="text-align: center; padding: 15px;" data-choice="hug">Ask for a Hug</div>
+                                <div class="option-btn choice-card" style="text-align: center; padding: 15px;" data-choice="breathe">Breathe Together</div>
+                                <div class="option-btn choice-card" style="text-align: center; padding: 15px;" data-choice="fidget">Use a Fidget</div>
+                            </div>
+                            
+                            <div style="margin-top: 20px; padding: 15px; background-color: var(--light); border-radius: var(--radius);">
+                                <p id="choiceResult">Select an option above to see a suggested script</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="toolbox-card">
+                        <h3><i class="fas fa-compass"></i> Grounding Techniques</h3>
+                        <p>Simple exercises to help children reconnect with the present moment during overwhelm.</p>
+                        
+                        <div class="grounding-exercise">
+                            <h4>5-4-3-2-1 Senses</h4>
+                            <p>Notice and name:</p>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li><strong>5</strong> things you can see</li>
+                                <li><strong>4</strong> things you can touch</li>
+                                <li><strong>3</strong> things you can hear</li>
+                                <li><strong>2</strong> things you can smell</li>
+                                <li><strong>1</strong> thing you can taste</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="grounding-exercise" style="margin-top: 15px;">
+                            <h4>Body Awareness</h4>
+                            <p>"Can you feel your feet on the floor? Let's notice how your body feels right now."</p>
+                        </div>
+                        
+                        <button class="game-btn" style="margin-top: 20px;" id="startGrounding">Start Guided Grounding</button>
+                    </div>
+                </div>
+                
+                <div style="background-color: white; border-radius: var(--radius); padding: 30px; margin-top: 40px; box-shadow: var(--shadow); border-left: 4px solid var(--primary);">
+                    <h3>Quick Reference: De-escalation Strategies</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+                        <div>
+                            <h4 style="color: var(--primary);">During Meltdowns</h4>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li>Stay calm and use a quiet voice</li>
+                                <li>Reduce sensory input (dim lights, lower noise)</li>
+                                <li>Offer space if needed</li>
+                                <li>Use simple, concrete language</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 style="color: var(--primary);">For Sensory Overload</h4>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li>Move to a quiet, calm space</li>
+                                <li>Offer deep pressure (weighted blanket, firm hug)</li>
+                                <li>Provide a sensory "break" activity</li>
+                                <li>Use noise-canceling headphones</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 style="color: var(--primary);">When Frustrated</h4>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li>Acknowledge the emotion</li>
+                                <li>Break task into smaller steps</li>
+                                <li>Offer help without taking over</li>
+                                <li>Celebrate attempts, not just success</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Popup for "Why This Works" -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup">
+            <div class="popup-header">
+                <h3 class="popup-title"><i class="fas fa-info-circle"></i> Why This Works</h3>
+                <button class="close-popup" id="closePopup">&times;</button>
+            </div>
+            <div id="popupContent">
+                <p>This activity is designed to target specific occupational therapy goals through play-based engagement.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="waps-footer">
+                <h3>Western Autism Parent Support (WAPS)</h3>
+                <p>Supporting families through evidence-based occupational therapy tools and resources.</p>
+            </div>
+            
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>WAPS Playful Progress</h3>
+                    <p>A tool for parents supporting children with occupational therapy needs at home.</p>
+                    <p>Focus on fine motor skills, sensory processing, daily living skills, and emotional regulation.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#home" class="nav-link" data-section="home">Home</a>
+                    <a href="#assessment" class="nav-link" data-section="assessment">Assessment</a>
+                    <a href="#games" class="nav-link" data-section="games">Skill Games</a>
+                    <a href="#progress" class="nav-link" data-section="progress">Progress Tracker</a>
+                    <a href="#toolbox" class="nav-link" data-section="toolbox">Crisis Toolbox</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>WAPS Principles</h3>
+                    <p>• Play-based learning</p>
+                    <p>• Child-led exploration</p>
+                    <p>• Consistency over perfection</p>
+                    <p>• Celebrate small wins</p>
+                    <p>• Integrate into daily routines</p>
+                </div>
+            </div>
+            
+            <div class="disclaimer">
+                <p><strong>WAPS Disclaimer:</strong> This application is a parent-created support tool designed to complement professional occupational therapy, not replace it. Always consult with a qualified occupational therapist for personalized therapeutic plans and interventions.</p>
+                <p style="margin-top: 10px;">All data is stored locally in your browser for privacy. No login required.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Get CSS variable values properly
+        function getCssVar(variable) {
+            return getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
+        }
+
+        // Global variables
+        let currentSection = 'home';
+        let currentQuestion = 1;
+        const totalQuestions = 3;
+        let assessmentAnswers = {};
+        let completedActivities = 0;
+        let timerInterval = null;
+        let timerSeconds = 300;
+        let isTimerRunning = false;
+        let currentGame = null;
+        let breathingActive = false;
+        let kitchenStep = 1;
+        let buttonsCorrectlyPlaced = 0;
+        const totalButtons = 6;
+        let currentSensoryExperience = null;
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSavedData();
+            setupEventListeners();
+            initializeGames();
+            updateProgressUI();
+            
+            // Show home section by default
+            switchSection('home');
+        });
+
+        // Load saved data from localStorage
+        function loadSavedData() {
+            // Load completed activities
+            const savedActivities = localStorage.getItem('completedActivities');
+            if (savedActivities) {
+                completedActivities = parseInt(savedActivities);
+                document.getElementById('completedActivities').textContent = completedActivities;
+            }
+            
+            // Load progress notes
+            const savedNotes = localStorage.getItem('progressNotes');
+            if (savedNotes) {
+                document.getElementById('progressNotes').value = savedNotes;
+            }
+            
+            // Load certificate name
+            const savedName = localStorage.getItem('certificateName');
+            if (savedName) {
+                document.getElementById('childName').textContent = savedName;
+                document.getElementById('certificateInput').value = savedName;
+            }
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('completedActivities', completedActivities);
+            localStorage.setItem('progressNotes', document.getElementById('progressNotes').value);
+            
+            const childName = document.getElementById('childName').textContent;
+            if (childName !== '[Child\'s Name]') {
+                localStorage.setItem('certificateName', childName);
+            }
+        }
+
+        // Set up all event listeners
+        function setupEventListeners() {
+            // Mobile menu toggle
+            document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+                const nav = document.getElementById('mainNav');
+                nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+            });
+
+            // Navigation links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const sectionId = this.getAttribute('data-section');
+                    switchSection(sectionId);
+                    
+                    // Close mobile menu if open
+                    if (window.innerWidth <= 768) {
+                        document.getElementById('mainNav').style.display = 'none';
+                    }
+                });
+            });
+
+            // Start assessment button
+            document.getElementById('startAssessmentBtn').addEventListener('click', function() {
+                switchSection('assessment');
+            });
+
+            // Assessment option buttons
+            document.querySelectorAll('.option-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    if (currentQuestion === 1) {
+                        // Question 1: multiple selection
+                        this.classList.toggle('selected');
+                    } else {
+                        // Questions 2-3: single selection
+                        const siblings = this.parentElement.querySelectorAll('.option-btn');
+                        siblings.forEach(btn => btn.classList.remove('selected'));
+                        this.classList.add('selected');
+                    }
+                });
+            });
+
+            // Assessment navigation
+            document.getElementById('next1').addEventListener('click', goToNextQuestion);
+            document.getElementById('next2').addEventListener('click', goToNextQuestion);
+            document.getElementById('next3').addEventListener('click', goToNextQuestion);
+            
+            document.getElementById('prev2').addEventListener('click', goToPrevQuestion);
+            document.getElementById('prev3').addEventListener('click', goToPrevQuestion);
+
+            // Start games from assessment result
+            document.getElementById('startGamesBtn').addEventListener('click', function() {
+                switchSection('games');
+            });
+
+            // Game selection
+            document.querySelectorAll('.game-btn[data-game]').forEach(button => {
+                button.addEventListener('click', function() {
+                    const game = this.getAttribute('data-game');
+                    openGame(game);
+                });
+            });
+
+            // Back to games buttons
+            document.querySelectorAll('.back-to-games').forEach(button => {
+                button.addEventListener('click', closeAllGames);
+            });
+
+            // Finish button game
+            document.getElementById('finishButtonGame').addEventListener('click', function() {
+                completeActivity('Button Mountain');
+                alert('Great job! Activity completed and logged in your progress tracker.');
+                closeAllGames();
+            });
+
+            // Sensory safari controls
+            document.getElementById('intensitySlider').addEventListener('input', function() {
+                const value = this.value;
+                let intensityText = 'Low';
+                if (value === '2') intensityText = 'Medium';
+                if (value === '3') intensityText = 'High';
+                document.getElementById('intensityValue').textContent = intensityText;
+            });
+
+            // Sensory safari start experience
+            document.getElementById('startSensory').addEventListener('click', function() {
+                const intensity = document.getElementById('intensitySlider').value;
+                const activeItem = document.querySelector('.sensory-item.active');
+                
+                if (!activeItem) {
+                    alert('Please select a sensory type first!');
+                    return;
+                }
+                
+                const sensoryType = activeItem.getAttribute('data-type');
+                startSensoryExperience(sensoryType, intensity);
+                completeActivity('Sensory Safari');
+            });
+
+            // Sensory item selection
+            document.querySelectorAll('.sensory-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    document.querySelectorAll('.sensory-item').forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Focus factory breathing
+            document.getElementById('startBreathing').addEventListener('click', startBreathingExercise);
+
+            // Kitchen helper steps
+            document.getElementById('prevStep').addEventListener('click', function() {
+                if (kitchenStep > 1) {
+                    kitchenStep--;
+                    updateKitchenSteps();
+                }
+            });
+
+            document.getElementById('nextStep').addEventListener('click', function() {
+                if (kitchenStep < 6) {
+                    kitchenStep++;
+                    updateKitchenSteps();
+                    
+                    if (kitchenStep === 6) {
+                        completeActivity('Kitchen Helper');
+                        alert('Excellent! You completed all the steps to make a sandwich!');
+                    }
+                }
+            });
+
+            // Certificate generator
+            document.getElementById('generateCertificate').addEventListener('click', function() {
+                const name = document.getElementById('certificateInput').value.trim();
+                if (name) {
+                    document.getElementById('childName').textContent = name;
+                    
+                    // Set today's date
+                    const today = new Date();
+                    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                    document.getElementById('certificateDate').textContent = today.toLocaleDateString('en-US', options);
+                    
+                    saveData();
+                    alert('Certificate updated with your child\'s name!');
+                } else {
+                    alert('Please enter your child\'s name first.');
+                }
+            });
+
+            document.getElementById('downloadCertificate').addEventListener('click', function() {
+                alert('In a full application, this would download the certificate as an image. For now, you can take a screenshot of the certificate preview.');
+            });
+
+            // Save progress notes
+            document.getElementById('saveNotes').addEventListener('click', function() {
+                saveData();
+                alert('Notes saved!');
+            });
+
+            // Timer functionality
+            document.getElementById('startTimer').addEventListener('click', toggleTimer);
+            document.getElementById('resetTimer').addEventListener('click', resetTimerFunc);
+
+            document.querySelectorAll('.quick-timer').forEach(button => {
+                button.addEventListener('click', function() {
+                    const time = parseInt(this.getAttribute('data-time'));
+                    timerSeconds = time;
+                    updateTimerDisplay();
+                    if (isTimerRunning) {
+                        clearInterval(timerInterval);
+                        isTimerRunning = false;
+                        document.getElementById('startTimer').textContent = 'Start';
+                    }
+                });
+            });
+
+            // Choice cards
+            document.querySelectorAll('.choice-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const choice = this.getAttribute('data-choice');
+                    let script = '';
+                    
+                    switch(choice) {
+                        case 'break':
+                            script = 'Try saying: "I can see you need a break. Let\'s go to your calm corner for 5 minutes."';
+                            break;
+                        case 'hug':
+                            script = 'Try saying: "Would you like a hug? Sometimes a good squeeze helps our bodies feel better."';
+                            break;
+                        case 'breathe':
+                            script = 'Try saying: "Let\'s do our balloon breathing together. Watch me breathe in slowly..."';
+                            break;
+                        case 'fidget':
+                            script = 'Try saying: "Here\'s your fidget toy. Sometimes our hands need something to do while we talk."';
+                            break;
+                    }
+                    
+                    document.getElementById('choiceResult').textContent = script;
+                });
+            });
+
+            // Grounding exercise
+            document.getElementById('startGrounding').addEventListener('click', function() {
+                alert('Starting guided grounding exercise. Say: "Let\'s play a noticing game. First, look around and tell me 5 things you can see..."');
+                completeActivity('Grounding Exercise');
+            });
+
+            // Popup close
+            document.getElementById('closePopup').addEventListener('click', function() {
+                document.getElementById('popupOverlay').classList.remove('active');
+            });
+
+            // Close popup when clicking outside
+            document.getElementById('popupOverlay').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+
+            // Resize handling
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    document.getElementById('mainNav').style.display = '';
+                }
+            });
+        }
+
+        // Switch between sections
+        function switchSection(sectionId) {
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-section') === sectionId) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Update active section
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+                if (section.id === sectionId) {
+                    section.classList.add('active');
+                    currentSection = sectionId;
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                }
+            });
+
+            // Close any open games
+            if (sectionId !== 'games') {
+                closeAllGames();
+            }
+        }
+
+        // Assessment navigation
+        function goToNextQuestion() {
+            // Save answer for current question
+            saveCurrentAnswer();
+            
+            if (currentQuestion < totalQuestions) {
+                // Hide current question
+                document.getElementById(`question${currentQuestion}`).classList.remove('active');
+                
+                // Show next question
+                currentQuestion++;
+                document.getElementById(`question${currentQuestion}`).classList.add('active');
+                
+                // Update progress bar
+                const progress = (currentQuestion / totalQuestions) * 100;
+                document.getElementById('progressBar').style.width = `${progress}%`;
+                
+                // Update button text for last question
+                if (currentQuestion === totalQuestions) {
+                    document.getElementById('next3').textContent = 'Get My Play Plan';
+                }
+            } else {
+                // Show results
+                showAssessmentResults();
+            }
+        }
+
+        function goToPrevQuestion() {
+            // Hide current question
+            document.getElementById(`question${currentQuestion}`).classList.remove('active');
+            
+            // Show previous question
+            currentQuestion--;
+            document.getElementById(`question${currentQuestion}`).classList.add('active');
+            
+            // Update progress bar
+            const progress = (currentQuestion / totalQuestions) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+        }
+
+        function saveCurrentAnswer() {
+            const currentQuestionEl = document.getElementById(`question${currentQuestion}`);
+            const selectedOptions = currentQuestionEl.querySelectorAll('.option-btn.selected');
+            
+            if (selectedOptions.length > 0) {
+                if (currentQuestion === 1) {
+                    // Multiple selection for question 1
+                    const values = Array.from(selectedOptions).map(btn => btn.getAttribute('data-value'));
+                    assessmentAnswers['question1'] = values;
+                } else {
+                    // Single selection for other questions
+                    assessmentAnswers[`question${currentQuestion}`] = selectedOptions[0].getAttribute('data-value');
+                }
+            }
+        }
+
+        function showAssessmentResults() {
+            // Hide current question
+            document.getElementById(`question${currentQuestion}`).classList.remove('active');
+            
+            // Show results
+            document.getElementById('assessmentResult').style.display = 'block';
+            
+            // Update progress bar to 100%
+            document.getElementById('progressBar').style.width = '100%';
+        }
+
+        // Initialize all games
+        function initializeGames() {
+            initializeButtonGame();
+            initializeKitchenGame();
+        }
+
+        // Button Mountain Game
+        function initializeButtonGame() {
+            const shirt = document.getElementById('buttonShirt');
+            if (!shirt) return;
+            
+            shirt.innerHTML = '';
+            
+            // Create button holes
+            const holes = [
+                {id: 'hole0', top: '40px', left: '50px'},
+                {id: 'hole1', top: '100px', left: '50px'},
+                {id: 'hole2', top: '160px', left: '50px'},
+                {id: 'hole3', top: '40px', right: '50px'},
+                {id: 'hole4', top: '100px', right: '50px'},
+                {id: 'hole5', top: '160px', right: '50px'}
+            ];
+            
+            holes.forEach((hole, index) => {
+                const holeEl = document.createElement('div');
+                holeEl.className = 'button-hole';
+                holeEl.id = hole.id;
+                holeEl.style.top = hole.top;
+                if (hole.left) holeEl.style.left = hole.left;
+                if (hole.right) holeEl.style.right = hole.right;
+                holeEl.dataset.holeIndex = index;
+                shirt.appendChild(holeEl);
+                
+                // Make holes drop targets
+                holeEl.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                });
+                
+                holeEl.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    const buttonId = e.dataTransfer.getData('text/plain');
+                    const button = document.getElementById(buttonId);
+                    
+                    if (button) {
+                        const holeIndex = parseInt(this.dataset.holeIndex);
+                        const buttonIndex = parseInt(button.dataset.buttonIndex);
+                        
+                        // Check if this is the correct hole
+                        if (holeIndex === buttonIndex) {
+                            // Correct placement - snap to hole
+                            const rect = this.getBoundingClientRect();
+                            const shirtRect = shirt.getBoundingClientRect();
+                            
+                            button.style.left = `${rect.left - shirtRect.left + 5}px`;
+                            button.style.top = `${rect.top - shirtRect.top + 5}px`;
+                            button.dataset.placed = 'true';
+                            
+                            buttonsCorrectlyPlaced++;
+                            checkButtonGameCompletion();
+                        } else {
+                            // Wrong hole - shake animation
+                            button.classList.add('shake');
+                            setTimeout(() => {
+                                button.classList.remove('shake');
+                            }, 500);
+                        }
+                    }
+                });
+            });
+            
+            // Create buttons
+            const buttons = [
+                {id: 'button0', top: '250px', left: '30px'},
+                {id: 'button1', top: '250px', left: '90px'},
+                {id: 'button2', top: '250px', left: '150px'},
+                {id: 'button3', top: '250px', right: '30px'},
+                {id: 'button4', top: '250px', right: '90px'},
+                {id: 'button5', top: '250px', right: '150px'}
+            ];
+            
+            buttonsCorrectlyPlaced = 0;
+            
+            buttons.forEach((button, index) => {
+                const buttonEl = document.createElement('div');
+                buttonEl.className = 'button';
+                buttonEl.id = button.id;
+                buttonEl.textContent = index + 1;
+                buttonEl.style.top = button.top;
+                if (button.left) buttonEl.style.left = button.left;
+                if (button.right) buttonEl.style.right = button.right;
+                buttonEl.draggable = true;
+                buttonEl.dataset.buttonIndex = index;
+                buttonEl.dataset.placed = 'false';
+                
+                // Add drag events
+                buttonEl.addEventListener('dragstart', function(e) {
+                    e.dataTransfer.setData('text/plain', this.id);
+                    this.classList.add('dragging');
+                });
+                
+                buttonEl.addEventListener('dragend', function() {
+                    this.classList.remove('dragging');
+                });
+                
+                shirt.appendChild(buttonEl);
+            });
+            
+            // Reset finish button
+            const finishBtn = document.getElementById('finishButtonGame');
+            if (finishBtn) {
+                finishBtn.disabled = true;
+                finishBtn.textContent = 'Complete Activity';
+            }
+        }
+
+        function checkButtonGameCompletion() {
+            if (buttonsCorrectlyPlaced === totalButtons) {
+                const finishBtn = document.getElementById('finishButtonGame');
+                if (finishBtn) {
+                    finishBtn.disabled = false;
+                    finishBtn.textContent = 'Great Job! Complete Activity';
+                }
+            }
+        }
+
+        // Kitchen Helper Game
+        function initializeKitchenGame() {
+            updateKitchenSteps();
+        }
+
+        function updateKitchenSteps() {
+            const stepsContainer = document.getElementById('kitchen-steps');
+            if (!stepsContainer) return;
+            
+            const steps = [
+                'Gather ingredients: bread, peanut butter, knife, plate',
+                'Place two slices of bread on the plate',
+                'Use the knife to spread peanut butter on one slice',
+                'Put the other slice on top',
+                'Cut the sandwich in half (optional)',
+                'Enjoy your sandwich!'
+            ];
+            
+            let stepsHTML = '';
+            steps.forEach((step, index) => {
+                const stepNum = index + 1;
+                const isActive = stepNum === kitchenStep;
+                const isCompleted = stepNum < kitchenStep;
+                
+                stepsHTML += `
+                    <div style="display: flex; align-items: center; padding: 12px; margin-bottom: 10px; border-radius: var(--radius); background-color: ${isActive ? '#E8F4FC' : isCompleted ? '#F0F9F0' : 'white'}; border-left: 4px solid ${isActive ? getCssVar('--primary') : isCompleted ? getCssVar('--success') : 'transparent'};">
+                        <div style="width: 30px; height: 30px; border-radius: 50%; background-color: ${isCompleted ? getCssVar('--success') : isActive ? getCssVar('--primary') : getCssVar('--light-gray')}; color: white; display: flex; align-items: center; justify-content: center; margin-right: 15px; font-weight: bold;">
+                            ${isCompleted ? '✓' : stepNum}
+                        </div>
+                        <div>${step}</div>
+                    </div>
+                `;
+            });
+            
+            stepsContainer.innerHTML = stepsHTML;
+            
+            // Update button states
+            const prevBtn = document.getElementById('prevStep');
+            const nextBtn = document.getElementById('nextStep');
+            if (prevBtn && nextBtn) {
+                prevBtn.disabled = kitchenStep === 1;
+                nextBtn.textContent = kitchenStep === 6 ? 'Finish!' : 'Next Step';
+            }
+        }
+
+        // Focus Factory Breathing Exercise
+        function startBreathingExercise() {
+            if (breathingActive) return;
+            
+            breathingActive = true;
+            const startBtn = document.getElementById('startBreathing');
+            startBtn.disabled = true;
+            startBtn.textContent = 'Breathing...';
+            
+            const breathingBall = document.getElementById('breathing-ball');
+            const breathingInstruction = document.getElementById('breathing-instruction');
+            
+            let cycle = 0;
+            const totalCycles = 3;
+            
+            function breathingCycle() {
+                if (cycle >= totalCycles) {
+                    // End of exercise
+                    breathingBall.style.transform = 'scale(1)';
+                    breathingBall.style.backgroundColor = getCssVar('--primary');
+                    breathingInstruction.textContent = 'Great job! How do you feel now?';
+                    startBtn.disabled = false;
+                    startBtn.textContent = 'Start Again';
+                    breathingActive = false;
+                    completeActivity('Focus Factory');
+                    return;
+                }
+                
+                // Inhale (expand)
+                breathingBall.style.transform = 'scale(1.5)';
+                breathingBall.style.backgroundColor = getCssVar('--primary-light');
+                breathingInstruction.textContent = 'Breathe IN... (1, 2, 3, 4)';
+                
+                setTimeout(() => {
+                    // Hold
+                    breathingInstruction.textContent = 'Hold... (1, 2, 3, 4)';
+                    
+                    setTimeout(() => {
+                        // Exhale (contract)
+                        breathingBall.style.transform = 'scale(1)';
+                        breathingBall.style.backgroundColor = getCssVar('--primary');
+                        breathingInstruction.textContent = 'Breathe OUT... (1, 2, 3, 4, 5, 6)';
+                        
+                        setTimeout(() => {
+                            cycle++;
+                            breathingCycle();
+                        }, 6000);
+                    }, 4000);
+                }, 4000);
+            }
+            
+            breathingCycle();
+        }
+
+        // Sensory Safari Experience
+        function startSensoryExperience(type, intensity) {
+            const container = document.getElementById('sensoryExperienceContainer');
+            if (!container) return;
+            
+            // Clear previous experience
+            container.innerHTML = '';
+            container.style.display = 'block';
+            
+            // Create experience content based on type
+            const intensityValue = intensity === '1' ? 'low' : intensity === '2' ? 'medium' : 'high';
+            const intensityMultiplier = parseInt(intensity);
+            
+            let experienceHTML = '';
+            let cssAnimations = '';
+            
+            switch(type) {
+                case 'texture':
+                    experienceHTML = `
+                        <div style="text-align: center; padding: 25px; background-color: ${getCssVar('--light')}; border-radius: ${getCssVar('--radius')};">
+                            <h4><i class="fas fa-feather"></i> Soft Textures Experience</h4>
+                            <p>Imagine touching soft, gentle textures</p>
+                            <div style="font-size: 4rem; margin: 25px 0; display: flex; justify-content: center; gap: 30px;">
+                                <i class="fas fa-cloud texture-item" style="color: #A7C6D8;"></i>
+                                <i class="fas fa-spa texture-item" style="color: #81C3D7;"></i>
+                                <i class="fas fa-feather-alt texture-item" style="color: #3A7CA5;"></i>
+                            </div>
+                            <p style="margin-top: 20px;">Intensity: <strong>${intensityValue}</strong> (gentle floating motion)</p>
+                            <button class="game-btn" id="stopSensory" style="margin-top: 20px;">Stop Experience</button>
+                        </div>
+                    `;
+                    
+                    // Add floating animation
+                    cssAnimations = `
+                        @keyframes float {
+                            0%, 100% { transform: translateY(0px) rotate(0deg); }
+                            50% { transform: translateY(-${10 * intensityMultiplier}px) rotate(${5 * intensityMultiplier}deg); }
+                        }
+                        .texture-item {
+                            display: inline-block;
+                            animation: float ${3 - (intensityMultiplier * 0.3)}s infinite ease-in-out;
+                        }
+                        .texture-item:nth-child(2) { animation-delay: 0.2s; }
+                        .texture-item:nth-child(3) { animation-delay: 0.4s; }
+                    `;
+                    break;
+                    
+                case 'sound':
+                    experienceHTML = `
+                        <div style="text-align: center; padding: 25px; background-color: ${getCssVar('--light')}; border-radius: ${getCssVar('--radius')};">
+                            <h4><i class="fas fa-music"></i> Calming Sounds Experience</h4>
+                            <p>Imagine gentle, calming sounds around you</p>
+                            <div style="font-size: 4rem; margin: 25px 0; display: flex; justify-content: center; gap: 30px;">
+                                <i class="fas fa-water sound-item" style="color: #3A7CA5;"></i>
+                                <i class="fas fa-wind sound-item" style="color: #81C3D7;"></i>
+                                <i class="fas fa-cloud-rain sound-item" style="color: #A7C6D8;"></i>
+                            </div>
+                            <div style="display: flex; justify-content: center; gap: 8px; margin: 20px 0; height: 40px;">
+                                ${Array.from({length: 12}, (_, i) => 
+                                    `<div class="sound-wave" style="width: 10px; background-color: ${getCssVar('--primary')}; border-radius: 5px;"></div>`
+                                ).join('')}
+                            </div>
+                            <p style="margin-top: 20px;">Intensity: <strong>${intensityValue}</strong> (gentle wave patterns)</p>
+                            <button class="game-btn" id="stopSensory" style="margin-top: 20px;">Stop Experience</button>
+                        </div>
+                    `;
+                    
+                    // Add sound wave animation
+                    cssAnimations = `
+                        @keyframes soundWave {
+                            0%, 100% { height: 10px; opacity: 0.5; }
+                            50% { height: ${20 + (10 * intensityMultiplier)}px; opacity: 1; }
+                        }
+                        .sound-wave {
+                            animation: soundWave ${0.8 + (intensityMultiplier * 0.2)}s infinite ease-in-out;
+                        }
+                        ${Array.from({length: 12}, (_, i) => 
+                            `.sound-wave:nth-child(${i + 1}) { animation-delay: ${i * 0.1}s; }`
+                        ).join('')}
+                    `;
+                    break;
+                    
+                case 'visual':
+                    experienceHTML = `
+                        <div style="text-align: center; padding: 25px; background-color: ${getCssVar('--light')}; border-radius: ${getCssVar('--radius')};">
+                            <h4><i class="fas fa-lightbulb"></i> Visual Stimulation Experience</h4>
+                            <p>Watch gentle light patterns and colors</p>
+                            <div id="visualDisplay" style="width: 250px; height: 150px; margin: 25px auto; border-radius: 15px; position: relative; overflow: hidden;">
+                                <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(45deg, #A7C6D8, #81C3D7, #3A7CA5, #16425B);"></div>
+                            </div>
+                            <p style="margin-top: 20px;">Intensity: <strong>${intensityValue}</strong> (gentle color transitions)</p>
+                            <button class="game-btn" id="stopSensory" style="margin-top: 20px;">Stop Experience</button>
+                        </div>
+                    `;
+                    
+                    // Add color transition animation
+                    cssAnimations = `
+                        @keyframes colorShift {
+                            0% { background-position: 0% 50%; }
+                            50% { background-position: 100% 50%; }
+                            100% { background-position: 0% 50%; }
+                        }
+                        #visualDisplay div {
+                            background-size: 200% 200%;
+                            animation: colorShift ${8 - (intensityMultiplier * 1.5)}s infinite ease;
+                        }
+                    `;
+                    break;
+                    
+                case 'movement':
+                    experienceHTML = `
+                        <div style="text-align: center; padding: 25px; background-color: ${getCssVar('--light')}; border-radius: ${getCssVar('--radius')};">
+                            <h4><i class="fas fa-wind"></i> Movement Experience</h4>
+                            <p>Follow the gentle motion patterns</p>
+                            <div style="font-size: 4rem; margin: 25px 0; position: relative; height: 120px;">
+                                <i class="fas fa-wind movement-item" style="color: #3A7CA5; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);"></i>
+                            </div>
+                            <p style="margin-top: 20px;">Intensity: <strong>${intensityValue}</strong> (gentle floating motion)</p>
+                            <button class="game-btn" id="stopSensory" style="margin-top: 20px;">Stop Experience</button>
+                        </div>
+                    `;
+                    
+                    // Add movement animation
+                    cssAnimations = `
+                        @keyframes gentleMove {
+                            0%, 100% { 
+                                transform: translate(-50%, -50%) translateX(0) translateY(0) rotate(0deg); 
+                            }
+                            25% { 
+                                transform: translate(-50%, -50%) translateX(${20 * intensityMultiplier}px) translateY(-${10 * intensityMultiplier}px) rotate(${10 * intensityMultiplier}deg); 
+                            }
+                            50% { 
+                                transform: translate(-50%, -50%) translateX(0) translateY(${20 * intensityMultiplier}px) rotate(${20 * intensityMultiplier}deg); 
+                            }
+                            75% { 
+                                transform: translate(-50%, -50%) translateX(-${20 * intensityMultiplier}px) translateY(0) rotate(-${10 * intensityMultiplier}deg); 
+                            }
+                        }
+                        .movement-item {
+                            animation: gentleMove ${5 - (intensityMultiplier * 0.5)}s infinite ease-in-out;
+                        }
+                    `;
+                    break;
+            }
+            
+            container.innerHTML = experienceHTML;
+            
+            // Add CSS animations
+            const styleSheet = document.createElement('style');
+            styleSheet.textContent = cssAnimations;
+            document.head.appendChild(styleSheet);
+            
+            // Store reference to remove later
+            currentSensoryExperience = { styleSheet: styleSheet, type: type };
+            
+            // Add stop button event listener
+            document.getElementById('stopSensory').addEventListener('click', function() {
+                stopSensoryExperience();
+            });
+        }
+
+        function stopSensoryExperience() {
+            const container = document.getElementById('sensoryExperienceContainer');
+            if (container) {
+                container.style.display = 'none';
+                container.innerHTML = '';
+            }
+            
+            // Remove animation styles
+            if (currentSensoryExperience && currentSensoryExperience.styleSheet) {
+                currentSensoryExperience.styleSheet.remove();
+            }
+            
+            currentSensoryExperience = null;
+        }
+
+        // Games functionality
+        function openGame(game) {
+            // Close all games first
+            closeAllGames();
+            
+            // Show the selected game
+            const gameElement = document.getElementById(`${game}-game`);
+            if (gameElement) {
+                gameElement.classList.add('active');
+                currentGame = game;
+                
+                // Initialize game-specific elements
+                if (game === 'button-mountain') {
+                    initializeButtonGame();
+                } else if (game === 'kitchen-helper') {
+                    kitchenStep = 1;
+                    updateKitchenSteps();
+                } else if (game === 'sensory-safari') {
+                    stopSensoryExperience();
+                }
+                
+                // Scroll to game
+                gameElement.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function closeAllGames() {
+            document.querySelectorAll('.game-container').forEach(container => {
+                container.classList.remove('active');
+            });
+            currentGame = null;
+            stopSensoryExperience();
+        }
+
+        // Progress tracking
+        function completeActivity(activityName) {
+            completedActivities++;
+            document.getElementById('completedActivities').textContent = completedActivities;
+            
+            // Update stars
+            updateProgressUI();
+            
+            // Save to localStorage
+            saveData();
+            
+            // Show celebration for every 2 activities
+            if (completedActivities % 2 === 0) {
+                showCelebration(activityName);
+            }
+        }
+
+        function updateProgressUI() {
+            const starCount = Math.min(Math.floor(completedActivities / 2), 5);
+            
+            for (let i = 1; i <= 5; i++) {
+                const star = document.getElementById(`star${i}`);
+                if (star) {
+                    if (i <= starCount) {
+                        star.classList.add('filled');
+                    } else {
+                        star.classList.remove('filled');
+                    }
+                }
+            }
+        }
+
+        function showCelebration(activityName) {
+            console.log(`WAPS Celebration: Completed ${activityName}! Total activities: ${completedActivities}`);
+        }
+
+        // Timer functionality
+        function toggleTimer() {
+            const startBtn = document.getElementById('startTimer');
+            
+            if (isTimerRunning) {
+                // Pause timer
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                startBtn.textContent = 'Start';
+            } else {
+                // Start timer
+                isTimerRunning = true;
+                startBtn.textContent = 'Pause';
+                timerInterval = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        updateTimerDisplay();
+                        
+                        // When timer reaches 0
+                        if (timerSeconds === 0) {
+                            clearInterval(timerInterval);
+                            isTimerRunning = false;
+                            startBtn.textContent = 'Start';
+                            alert('Time\'s up!');
+                        }
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimerFunc() {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            document.getElementById('startTimer').textContent = 'Start';
+            timerSeconds = 300;
+            updateTimerDisplay();
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timerSeconds / 60);
+            const seconds = timerSeconds % 60;
+            const timerDisplay = document.getElementById('timerDisplay');
+            if (timerDisplay) {
+                timerDisplay.textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+        }
+    </script>
+</body>
+</html>
